@@ -1,0 +1,206 @@
+/* Love Story Timeline - styles.css */
+body {
+  margin: 0;
+  font-family: 'Quicksand', Arial, sans-serif;
+  background: #fff6fa;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.intro-overlay {
+  position: fixed;
+  z-index: 100;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(120deg, #ffe7f3 0%, #fff6fa 60%, #e7e6ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.7s cubic-bezier(.6,.2,.4,1);
+}
+.intro-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-content {
+  text-align: center;
+  background: rgba(255,255,255,0.92);
+  border-radius: 32px;
+  box-shadow: 0 8px 48px 0 #e07a9c22, 0 2px 12px 0 #ffe7c7;
+  padding: 2.5rem 2.2rem 2.2rem 2.2rem;
+  max-width: 96vw;
+}
+.intro-title {
+  font-family: 'Pacifico', cursive;
+  color: #e07a9c;
+  font-size: 2.3rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px #fff0f8;
+}
+.intro-desc {
+  color: #c49cd5;
+  font-size: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+.see-journey-btn {
+  background: linear-gradient(90deg, #ffd6e0 0%, #e7e6ff 100%);
+  color: #e07a9c;
+  font-family: 'Quicksand', Arial, sans-serif;
+  font-size: 1.18rem;
+  border: none;
+  border-radius: 22px;
+  padding: 0.8em 2.2em;
+  box-shadow: 0 2px 16px #ffe7c7;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.17s;
+  font-weight: 700;
+}
+.see-journey-btn:hover {
+  background: linear-gradient(90deg, #ffe7c7 0%, #ffd6e0 100%);
+  transform: scale(1.05);
+}
+@media (max-width: 600px) {
+  .intro-content {
+    padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+  .intro-title {
+    font-size: 1.3rem;
+  }
+}
+
+.watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  color: rgba(0, 26, 255, 0.5);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20px;
+  z-index: 1000;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+  transition: opacity 0.3s;
+  opacity: 0.6;
+}
+
+.watermark:hover {
+  opacity: 0.9;
+}
+
+.background-pattern {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-radial-gradient(circle at 10% 10%, #ffd6e0 0, #ffd6e0 2px, transparent 3px, transparent 50px),
+              repeating-radial-gradient(circle at 80% 80%, #e7e6ff 0, #e7e6ff 2px, transparent 3px, transparent 60px),
+              repeating-radial-gradient(circle at 50% 50%, #ffe7c7 0, #ffe7c7 2px, transparent 3px, transparent 70px),
+              url('data:image/svg+xml;utf8,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><text x="10" y="40" font-size="36" fill="%23ffd6e0">❤</text></svg>');
+  opacity: 0.16;
+}
+.main-title {
+  font-family: 'Pacifico', cursive;
+  color: #e07a9c;
+  text-align: center;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px #fff0f8;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-bottom: 5rem;
+  z-index: 1;
+}
+.timeline::before {
+  display: none;
+}
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  background: linear-gradient(180deg, #ffd6e0 0%, #e7e6ff 50%, #ffe7c7 100%);
+  border-radius: 2px;
+  z-index: 1;
+  opacity: 0.7;
+  transition: height 0.4s, top 0.4s;
+  box-shadow: 0 0 8px 2px #ffd6e0cc;
+  height: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.timeline-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px 0 rgba(224, 122, 156, 0.10), 0 1.5px 8px 0 #ffe7c7;
+  margin: 2.5rem 0;
+  width: 90%;
+  max-width: 420px;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: box-shadow 0.2s;
+}
+.timeline-card.active {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 8px 32px 0 rgba(224, 122, 156, 0.18), 0 3px 12px 0 #ffe7c7;
+}
+.timeline-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.7rem;
+  filter: drop-shadow(0 2px 8px #ffe7c7);
+  transition: filter 0.2s;
+}
+.timeline-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.5rem;
+  color: #c49cd5;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+  min-height: 2.2em;
+  white-space: pre;
+}
+.timeline-description {
+  font-size: 1.08rem;
+  color: #b0808a;
+  margin-bottom: 0.2rem;
+  min-height: 2.2em;
+  text-align: center;
+  opacity: 0;
+}
+/* Glowing effect for last card */
+.timeline-card.final {
+  box-shadow: 0 0 32px 8px #ffe7c7, 0 8px 32px 0 #e07a9c33;
+  border: 2px solid #ffe7c7;
+  animation: glow 2.4s infinite alternate;
+}
+@keyframes glow {
+  0% { box-shadow: 0 0 32px 8px #ffe7c7, 0 8px 32px 0 #e07a9c33; }
+  100% { box-shadow: 0 0 48px 16px #ffe7c7, 0 8px 48px 0 #e07a9c77; }
+}
+@media (max-width: 600px) {
+  .timeline-card {
+    width: 98%;
+    padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+  .main-title {
+    font-size: 1.4rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .timeline-title {
+    font-size: 1.1rem;
+  }
+}
